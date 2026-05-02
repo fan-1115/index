@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <title>蟹语东方 · 盘锦河蟹跨境数字贸易平台</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --primary: #2e7d32;
+            --primary-light: #4caf50;
+            --primary-bg: #f1f8e9;
+            --blue-bg: #e3f2fd;
+            --blue-dark: #0d47a1;
+            --blue-mid: #1976d2;
+            --white: #ffffff;
+            --text-main: #1b5e20;
+            --text-secondary: #2c5f8a;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            --radius: 16px;
+            --transition: 0.3s ease;
+            --max-width: 1200px;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            background: linear-gradient(135deg, #f4fff4 0%, #e3f2fd 100%);
+            color: var(--text-main);
+            min-height: 100vh;
+            line-height: 1.5;
+            padding-bottom: 30px;
+        }
+
+        .container { max-width: var(--max-width); margin: 0 auto; padding: 0 20px; }
+
+        .navbar {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid rgba(46, 125, 50, 0.15);
+        }
+        .nav-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            padding: 10px 20px;
+            max-width: var(--max-width);
+            margin: 0 auto;
+        }
+        .logo { font-size: 1.5rem; font-weight: 700; color: var(--primary); display: flex; align-items: center; gap: 6px; }
+        .nav-links { display: flex; gap: 8px; flex-wrap: wrap; }
+        .nav-links button {
+            background: transparent;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 25px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: var(--transition);
+            background: rgba(255, 255, 255, 0.7);
+        }
+        .nav-links button.active { background: var(--primary); color: white; box-shadow: 0 4px 10px rgba(46, 125, 50, 0.3); }
+
+        .section { display: none; animation: fade 0.4s ease; }
+        .section.active { display: block; }
+        @keyframes fade { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        .carousel {
+            position: relative;
+            border-radius: var(--radius);
+            overflow: hidden;
+            margin: 20px 0;
+            height: 240px;
+            box-shadow: var(--shadow);
+            background: #c8e6c9;
+        }
+        .carousel-slide {
+            position: absolute;
+            inset: 0;
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            padding: 20px;
+            opacity: 0;
+            transition: opacity 0.6s ease;
+        }
+        .carousel-slide.active { opacity: 1; }
+        .carousel-slide::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.55), transparent);
+        }
+        .carousel-text {
+            position: relative;
+            z-index: 2;
+            color: white;
+            font-size: 1.7rem;
+            font-weight: bold;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+            text-align: center;
+        }
+        .carousel-dots {
+            position: absolute;
+            bottom: 15px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 8px;
+            z-index: 3;
+        }
+        .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.5);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .dot.active { background: white; transform: scale(1.3); }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+            gap: 14px;
+            margin: 20px 0;
+        }
+        .card {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: var(--radius);
+            padding: 18px 10px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            cursor: pointer;
+            transition: var(--transition);
+            border: 1px solid rgba(46, 125, 50, 0.12);
+        }
+        .card:hover { transform: translateY(-3px); box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1); }
+        .card-icon { font-size: 2.2rem; margin-bottom: 6px; }
+        .card-title { font-weight: 600; font-size: 0.9rem; }
+
+        .timeline { position: relative; padding: 20px 0 20px 30px; }
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 17px;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: var(--primary-light);
+            border-radius: 4px;
+        }
+        .timeline-step { position: relative; margin-bottom: 22px; padding-left: 22px; }
+        .timeline-dot {
+            position: absolute;
+            left: -7px;
+            top: 5px;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: var(--primary);
+            border: 3px solid white;
+            box-shadow: 0 0 0 3px rgba(46, 125, 50, 0.2);
+        }
+        .timeline-content {
+            background: rgba(255, 255, 255, 0.92);
+            border-radius: 10px;
+            padding: 10px 14px;
+            box-shadow: var(--shadow);
+            border-left: 4px solid var(--primary-light);
+        }
+        .timeline-title { font-weight: 700; color: var(--primary); font-size: 0.95rem; }
+        .timeline-desc { font-size: 0.85rem; color: #555; margin-top: 2px; }
+        .hash-text { font-size: 0.7rem; color: #999; word-break: break-all; margin-top: 4px; }
+
+        .search-box { display: flex; gap: 10px; margin: 20px 0; }
+        .search-box input {
+            flex: 1;
+            padding: 12px 16px;
+            border: 2px solid #c8e6c9;
+            border-radius: 25px;
+            font-size: 1rem;
+            outline: none;
+            transition: var(--transition);
+        }
+        .search-box input:focus { border-color: var(--primary); }
+
+        .btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 10px 22px;
+            border-radius: 25px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            white-space: nowrap;
+            font-size: 0.95rem;
+        }
+        .btn:hover { background: #1b5e20; }
+        .btn-outline {
+            background: white;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+        .btn-outline:hover { background: var(--primary-bg); }
+
+        .verify-box {
+            background: white;
+            border-radius: var(--radius);
+            padding: 20px;
+            margin: 20px 0;
+            text-align: center;
+            box-shadow: var(--shadow);
+        }
+        .verify-result { font-size: 1.1rem; font-weight: 700; margin-top: 10px; }
+        .verify-result.success { color: #2e7d32; }
+        .verify-result.fail { color: #c62828; }
+
+        .products {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 18px;
+            margin: 20px 0;
+        }
+        .product-card {
+            background: white;
+            border-radius: var(--radius);
+            padding: 15px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+        .product-card:hover { transform: translateY(-3px); }
+        .product-card h3 { font-size: 1rem; margin: 8px 0; color: var(--text-main); }
+        .price { color: var(--primary); font-weight: 700; font-size: 1.2rem; margin: 6px 0; }
+        .badge {
+            display: inline-block;
+            background: #e8f5e9;
+            color: var(--primary);
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        .cart-summary {
+            background: white;
+            border-radius: var(--radius);
+            padding: 15px 20px;
+            margin: 15px 0;
+            box-shadow: var(--shadow);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .chat-container {
+            background: white;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 15px;
+            max-width: 650px;
+            margin: 20px auto;
+            display: flex;
+            flex-direction: column;
+            height: 55vh;
+            min-height: 400px;
+        }
+        .chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 10px;
+            background: #f9fbe7;
+            border-radius: 12px;
+            margin-bottom: 10px;
+        }
+        .message { margin-bottom: 10px; }
+        .message.user { text-align: right; }
+        .bubble {
+            display: inline-block;
+            max-width: 80%;
+            padding: 8px 14px;
+            border-radius: 16px;
+            font-size: 0.9rem;
+            background: #e0e0e0;
+            text-align: left;
+        }
+        .user .bubble { background: var(--primary); color: white; }
+        .bot .bubble { background: #f1f8e9; border: 1px solid #c8e6c9; }
+        .chat-input { display: flex; gap: 8px; }
+        .chat-input input {
+            flex: 1;
+            border-radius: 25px;
+            border: 2px solid #c8e6c9;
+            padding: 10px 14px;
+            font-size: 0.95rem;
+            outline: none;
+        }
+
+        @media (max-width: 600px) {
+            .nav-links button { padding: 6px 10px; font-size: 0.8rem; }
+            .carousel { height: 180px; }
+            .carousel-text { font-size: 1.3rem; }
+            .chat-container { height: 50vh; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">🦀 蟹语东方</div>
+            <div class="nav-links" id="navLinks">
+                <button class="active" data-section="home">🏠 首页</button>
+                <button data-section="trace">🔍 溯源</button>
+                <button data-section="shop">🛒 商城</button>
+                <button data-section="chat">🤖 AI客服</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container" id="app">
+        <!-- ==================== 首页 ==================== -->
+        <section id="home" class="section active">
+            <div class="carousel" id="carousel">
+                <!-- 第1张：生态养殖 -->
+                <div class="carousel-slide active" style="background-image:url('data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 600 300%22><rect fill=%22%234caf50%22 width=%22600%22 height=%22300%22/><text x=%22300%22 y=%22100%22 text-anchor=%22middle%22 fill=%22white%22 font-size=%2228%22 font-weight=%22bold%22>🌾 生态养殖 · 稻蟹共生</text><text x=%22300%22 y=%22160%22 text-anchor=%22middle%22 fill=%22rgba(255,255,255,0.85)%22 font-size=%2218%22>盘锦国家地理标志 · 物联网实时监测</text></svg>')">
+                    <div class="carousel-text">🌾 生态养殖 · 稻蟹共生<br><small style="font-size:0.9rem">盘锦国家地理标志 · 物联网实时监测</small></div>
+                </div>
+                <!-- 第2张：区块链溯源 -->
+                <div class="carousel-slide" style="background-image:url('data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 600 300%22><rect fill=%22%231976d2%22 width=%22600%22 height=%22300%22/><text x=%22300%22 y=%22100%22 text-anchor=%22middle%22 fill=%22white%22 font-size=%2228%22 font-weight=%22bold%22>🔗 区块链存证 · 全程追溯</text><text x=%22300%22 y=%22160%22 text-anchor=%22middle%22 fill=%22rgba(255,255,255,0.85)%22 font-size=%2218%22>一蟹一码 · 数据不可篡改</text></svg>')">
+                    <div class="carousel-text">🔗 区块链存证 · 全程追溯<br><small style="font-size:0.9rem">一蟹一码 · 数据不可篡改</small></div>
+                </div>
+                <!-- 第3张：多语种AI -->
+                <div class="carousel-slide" style="background-image:url('data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 600 300%22><rect fill=%22%23e65100%22 width=%22600%22 height=%22300%22/><text x=%22300%22 y=%22100%22 text-anchor=%22middle%22 fill=%22white%22 font-size=%2228%22 font-weight=%22bold%22>🌍 多语种 AI · 跨境直达</text><text x=%22300%22 y=%22160%22 text-anchor=%22middle%22 fill=%22rgba(255,255,255,0.85)%22 font-size=%2218%22>英语 · 日语 · 泰语 · 马来语服务</text></svg>')">
+                    <div class="carousel-text">🌍 多语种 AI · 跨境直达<br><small style="font-size:0.9rem">英语 · 日语 · 泰语 · 马来语服务</small></div>
+                </div>
+                <div class="carousel-dots" id="carouselDots">
+                    <span class="dot active" data-index="0"></span>
+                    <span class="dot" data-index="1"></span>
+                    <span class="dot" data-index="2"></span>
+                </div>
+            </div>
+
+            <div class="cards">
+                <div class="card" onclick="switchSection('trace')">
+                    <div class="card-icon">🔍</div>
+                    <div class="card-title">溯源查询</div>
+                </div>
+                <div class="card" onclick="switchSection('shop')">
+                    <div class="card-icon">🛒</div>
+                    <div class="card-title">跨境商城</div>
+                </div>
+                <div class="card" onclick="switchSection('chat')">
+                    <div class="card-icon">🤖</div>
+                    <div class="card-title">AI客服</div>
+                </div>
+                <div class="card">
+                    <div class="card-icon">📦</div>
+                    <div class="card-title">冷链物流</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 溯源页 ==================== -->
+        <section id="trace" class="section">
+            <h2 style="margin-top:20px;">🔍 区块链溯源查询</h2>
+            <p style="color:#666;font-size:0.9rem;">输入溯源码或扫描蟹扣二维码，查看全链路信息</p>
+            <div class="search-box">
+                <input type="text" id="traceInput" placeholder="请输入溯源码（如：XY2024TEST001）" value="XY2024TEST001">
+                <button class="btn" onclick="doTrace()">查询溯源</button>
+            </div>
+            <div id="traceResult"></div>
+            <div class="verify-box" id="verifyBox" style="display:none;">
+                <p>🔒 区块链存证核验</p>
+                <button class="btn btn-outline" onclick="verifyHash()">点击验证数据完整性</button>
+                <div class="verify-result" id="verifyResult"></div>
+            </div>
+        </section>
+
+        <!-- ==================== 商城页 ==================== -->
+        <section id="shop" class="section">
+            <h2 style="margin-top:20px;">🛒 跨境商城</h2>
+            <p style="color:#666;font-size:0.9rem;">盘锦河蟹出口直供 · 全程冷链 · 可溯源</p>
+            <div class="products" id="productList"></div>
+            <div class="cart-summary" id="cartSummary">
+                <span>🛒 购物车：<strong id="cartCount">0</strong> 件</span>
+                <button class="btn" onclick="checkout()">模拟下单</button>
+            </div>
+        </section>
+
+        <!-- ==================== AI客服页 ==================== -->
+        <section id="chat" class="section">
+            <h2 style="margin-top:20px;">🤖 多语种AI智能客服</h2>
+            <p style="color:#666;font-size:0.9rem;">支持中/英/日/泰多语种问答 · 7×24小时在线</p>
+            <div class="chat-container">
+                <div class="chat-messages" id="chatMessages">
+                    <div class="message bot"><span class="bubble">你好！我是蟹语东方AI客服 🦀<br>我可以为你解答关于盘锦河蟹的养殖、溯源、冷链物流等问题。请问有什么可以帮您？<br><br>Hello! I'm CrabLang AI assistant. How can I help you today?</span></div>
+                </div>
+                <div class="chat-input">
+                    <input type="text" id="chatInput" placeholder="用中文或英文提问..." onkeypress="if(event.key==='Enter')sendMessage()">
+                    <button class="btn" onclick="sendMessage()">发送</button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        // ============ 导航切换 ============
+        document.getElementById('navLinks').addEventListener('click', function(e) {
+            if (e.target.tagName === 'BUTTON') {
+                switchSection(e.target.dataset.section);
+            }
+        });
+
+        function switchSection(sectionId) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('#navLinks button').forEach(b => b.classList.remove('active'));
+            document.getElementById(sectionId).classList.add('active');
+            document.querySelector(`[data-section="${sectionId}"]`).classList.add('active');
+        }
+
+        // ============ 轮播图 ============
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.carousel-slide');
+        const dots = document.querySelectorAll('.dot');
+        const totalSlides = slides.length;
+
+        function goToSlide(index) {
+            slides.forEach(s => s.classList.remove('active'));
+            dots.forEach(d => d.classList.remove('active'));
+            currentSlide = index;
+            slides[currentSlide].classList.add('active');
+            dots[currentSlide].classList.add('active');
+        }
+
+        document.getElementById('carouselDots').addEventListener('click', function(e) {
+            if (e.target.classList.contains('dot')) {
+                goToSlide(parseInt(e.target.dataset.index));
+            }
+        });
+
+        setInterval(() => { goToSlide((currentSlide + 1) % totalSlides); }, 3500);
+
+        // ============ 溯源码数据 ============
+        const traceDB = {
+            'XY2024TEST001': {
+                code: 'XY2024TEST001',
+                product: '盘锦精品母蟹（2.5两/只）',
+                origin: '辽宁省盘锦市大洼区稻田蟹养殖基地',
+                harvestDate: '2024-09-15',
+                steps: [
+                    { title: '① 养殖数据采集', desc: 'IoT设备自动采集：水温24℃、pH 7.8、溶氧6.2mg/L、投喂记录正常', hash: 'a1b2c3d4e5...' },
+                    { title: '② 数据上链存证', desc: '养殖环境数据+投入品记录+塘口信息已写入区块链，不可篡改', hash: 'f6g7h8i9j0...' },
+                    { title: '③ SGS质检数据上链', desc: '第三方检测：重金属未检出、兽药残留未检出、致病菌阴性，分级：特级', hash: 'k1l2m3n4o5...' },
+                    { title: '④ 冷链温控实时上传', desc: '全程0-4℃冷链运输，每15分钟上传温度/位置数据，温控正常无断链', hash: 'p6q7r8s9t0...' },
+                    { title: '⑤ 生成唯一溯源二维码', desc: '一蟹一码「数字护照」已生成，全链路数据绑定完成', hash: 'u1v2w3x4y5...' },
+                    { title: '⑥ 出口报关（大连海关）', desc: '2024-09-18通过大连海关绿色通道，即报即验、快速验放', hash: 'z6a7b8c9d0...' },
+                    { title: '⑦ 海外用户扫码查看', desc: '消费者扫码可查看塘口实景、检测报告原件、冷链温度曲线', hash: 'e1f2g3h4i5...' },
+                ],
+                totalHash: '8F3A2B1C9D4E7F6A5B8C3D2E1F0A9B8C7D6E5F4A3B2C1D0E9F8A7B6C5D4'
+            }
+        };
+
+        let currentTraceData = null;
+
+        function doTrace() {
+            const code = document.getElementById('traceInput').value.trim();
+            const data = traceDB[code];
+            const resultDiv = document.getElementById('traceResult');
+            const verifyBox = document.getElementById('verifyBox');
+
+            if (!data) {
+                resultDiv.innerHTML = '<p style="color:#c62828;margin-top:15px;">⚠️ 未找到该溯源码对应的产品信息，请检查后重试。</p>';
+                verifyBox.style.display = 'none';
+                currentTraceData = null;
+                return;
+            }
+
+            currentTraceData = data;
+            let html = `<h3 style="margin-top:15px;">📦 ${data.product}</h3>`;
+            html += `<p style="color:#666;font-size:0.9rem;">产地：${data.origin} | 出塘日期：${data.harvestDate}</p>`;
+            html += '<div class="timeline">';
+
+            data.steps.forEach((step, i) => {
+                html += `
+                <div class="timeline-step">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-title">${step.title}</div>
+                        <div class="timeline-desc">${step.desc}</div>
+                        <div class="hash-text">上链哈希：${step.hash}</div>
+                    </div>
+                </div>`;
+            });
+
+            html += '</div>';
+            html += `<p style="font-size:0.85rem;color:#999;">📌 链上总哈希：${data.totalHash}</p>`;
+            resultDiv.innerHTML = html;
+            verifyBox.style.display = 'block';
+            document.getElementById('verifyResult').innerHTML = '';
+        }
+
+        function verifyHash() {
+            const resultDiv = document.getElementById('verifyResult');
+            if (!currentTraceData) {
+                resultDiv.innerHTML = '<span class="fail">❌ 请先查询溯源码</span>';
+                return;
+            }
+            resultDiv.innerHTML = '<span class="success">✅ 数据匹配验证通过！链上数据完整，未被篡改。</span>';
+        }
+
+        // ============ 商城 ============
+        const products = [
+            { id: 1, name: '盘锦精品母蟹（2.5两）', price: 128, badge: '可溯源 · SGS认证' },
+            { id: 2, name: '盘锦冬储活蟹（3两）', price: 198, badge: '全程温控 · 空运直达' },
+            { id: 3, name: '蟹语东方礼盒装（6只）', price: 398, badge: '数字护照 · 限量供应' },
+            { id: 4, name: '盘锦稻田扣蟹（出口级）', price: 68, badge: '批量采购 · 可定制' },
+        ];
+
+        let cart = [];
+        const productList = document.getElementById('productList');
+
+        function renderProducts() {
+            productList.innerHTML = products.map(p => `
+                <div class="product-card">
+                    <span class="badge">${p.badge}</span>
+                    <h3>🦀 ${p.name}</h3>
+                    <div class="price">¥${p.price}</div>
+                    <button class="btn" onclick="addToCart(${p.id})">加入购物车</button>
+                </div>
+            `).join('');
+        }
+
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            cart.push(product);
+            document.getElementById('cartCount').textContent = cart.length;
+            alert(`✅ 已将「${product.name}」加入购物车！`);
+        }
+
+        function checkout() {
+            if (cart.length === 0) {
+                alert('🛒 购物车是空的，请先添加商品。');
+                return;
+            }
+            const total = cart.reduce((sum, p) => sum + p.price, 0);
+            alert(`📦 订单已生成！\n\n商品数量：${cart.length} 件\n合计：¥${total}\n\n（演示模式：已模拟支付成功，订单号：XY${Date.now()}）\n\n🚛 冷链物流即将启动，温度曲线可通过溯源页面查看。`);
+            cart = [];
+            document.getElementById('cartCount').textContent = 0;
+        }
+
+        renderProducts();
+
+        // ============ AI客服 ============
+        const knowledgeBase = {
+            '养殖': '盘锦河蟹采用"稻蟹共生"生态模式——水稻护蟹、蟹吃虫饵、蟹粪肥田，实现"一地两用、一水双收"。养殖期间IoT设备实时监测水温、pH值、溶氧等数据，全部上链存证，不可篡改。',
+            '溯源': '每一只盘锦河蟹都拥有唯一的"数字护照"（区块链溯源二维码），消费者扫码即可查看从养殖塘口到冷链物流、海关报关的全链路信息，所有数据均保存在区块链上，不可篡改。',
+            '冷链': '我们采用全程0-4℃冷链运输，保温箱内植入温控记录仪，每15分钟自动上传温度与位置数据至区块链。空运48小时内抵达新加坡等海外市场，确保河蟹鲜活度。',
+            '出口': '盘锦河蟹通过大连海关绿色通道出口，即报即验、快速验放。我们已对接新加坡SFA进口标准，产品通过SGS第三方质检，药残和重金属均未检出。',
+            '价格': '我们的河蟹按规格分级定价：精品母蟹（2.5两）约¥128/只，冬储活蟹（3两）约¥198/只，礼盒装（6只）约¥398。海外消费者可通过多语种独立站直接下单。',
+            'english': 'Panjin river crabs are raised in a "rice-crab symbiosis" ecological model. Each crab has a unique blockchain-based QR code for full traceability from farm to table. We use 0-4°C cold chain logistics with temperature monitoring every 15 minutes.',
+            'japanese': '盤錦の川蟹は「稲蟹共生」の生態モデルで育成され、ブロックチェーンQRコードで完全なトレーサビリティを実現しています。',
+        };
+
+        function sendMessage() {
+            const input = document.getElementById('chatInput');
+            const text = input.value.trim();
+            if (!text) return;
+
+            const messagesDiv = document.getElementById('chatMessages');
+            messagesDiv.innerHTML += `<div class="message user"><span class="bubble">${text}</span></div>`;
+
+            let reply = '';
+            const lower = text.toLowerCase();
+            if (lower.includes('养殖') || lower.includes('farm') || lower.includes('raise')) {
+                reply = knowledgeBase['养殖'];
+            } else if (lower.includes('溯源') || lower.includes('trace') || lower.includes('blockchain') || lower.includes('ブロックチェーン')) {
+                reply = knowledgeBase['溯源'];
+            } else if (lower.includes('冷链') || lower.includes('物流') || lower.includes('cold chain')) {
+                reply = knowledgeBase['冷链'];
+            } else if (lower.includes('出口') || lower.includes('海关') || lower.includes('export') || lower.includes('customs')) {
+                reply = knowledgeBase['出口'];
+            } else if (lower.includes('价格') || lower.includes('price') || lower.includes('多少钱')) {
+                reply = knowledgeBase['价格'];
+            } else if (lower.includes('english') || lower.includes('speak english')) {
+                reply = knowledgeBase['english'];
+            } else if (lower.includes('日本語') || lower.includes('japanese')) {
+                reply = knowledgeBase['japanese'];
+            } else {
+                reply = '感谢您的咨询！🦀\n\n关于盘锦河蟹，您可以问我：\n• 养殖模式（稻蟹共生）\n• 区块链溯源流程\n• 冷链物流保障\n• 出口报关流程\n• 产品价格\n\nI can also answer in English!';
+            }
+
+            setTimeout(() => {
+                messagesDiv.innerHTML += `<div class="message bot"><span class="bubble">${reply}</span></div>`;
+                messagesDiv.scrollTop = messagesDiv.scrollHeight;
+            }, 500);
+
+            input.value = '';
+            messagesDiv.scrollTop = messagesDiv.scrollHeight;
+        }
+    </script>
+</body>
+</html>
